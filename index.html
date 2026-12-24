@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Image Compressor – Reduce JPG, PNG, WebP Size Online</title>
+<meta name="description" content="Reduce JPG, PNG and WebP image size free online. Compress many images at once in your browser, with no uploads.">
+<link rel="canonical" href="https://YOURDOMAIN.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Image Compressor – Reduce JPG, PNG, WebP Size Online">
+<meta property="og:description" content="Reduce JPG, PNG and WebP image size free online. Compress many images at once in your browser, with no uploads.">
+<meta property="og:url" content="https://YOURDOMAIN.com/">
+<meta property="og:image" content="https://YOURDOMAIN.com/icon.png">
+<meta name="theme-color" content="#008b8b">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image-Compresses & Converts","url":"https://YOURDOMAIN.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="./"><img src="icon.png" alt="" width="34" height="34"> Image-Compresses &amp; Converts</a>
+  <nav><a href="./" aria-current="page">Compressor</a><a href="converter.html">Converter</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Image <em>Compressor</em></h1>
+<p class="lead">Make JPG, PNG and WebP files smaller. Free and private.</p>
+  <section class="card">
+    <label id="drop" for="file">
+      <i class="bi bi-cloud-arrow-up" id="dropIcon"></i>
+      <strong id="dropText">Choose images</strong>
+      <span>or drag and drop them here (PNG, JPG, WebP, GIF, BMP)</span>
+    </label>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" multiple class="hidden">
+    <div class="options">
+      <input type="hidden" id="format" value="same">
+      <label><span>Quality (JPG/WebP): <b id="qv">75</b>%</span><input type="range" id="quality" min="10" max="100" value="75"></label>
+      <label>Max width (px)<input type="number" id="width" min="1" placeholder="Original"></label>
+      <label class="check"><input type="checkbox" id="pngSmall" checked> Smaller PNG (reduces colors)</label>
+    </div>
+    <div class="actions">
+      <button id="convert" class="btn" disabled><i class="bi bi-arrows-angle-contract"></i> Compress</button>
+      <button id="zip" class="btn dark" disabled><i class="bi bi-file-earmark-zip"></i> Download all</button>
+      <button id="clear" class="btn red" disabled><i class="bi bi-trash"></i> Clear</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <ul id="list"></ul>
+  </section><section><h2>How to compress an image</h2><ol><li>Choose one or many images.</li><li>Set the quality.</li><li>Press Compress, then download.</li></ol></section><section><h2>Frequently asked questions</h2><details><summary>How can I make an image even smaller?</summary><p>Lower the quality or enter a smaller max width.</p></details><details><summary>Are my images uploaded?</summary><p>No. Everything runs inside your browser.</p></details></section>
+</main>
+<footer><div class="wrap">© <span id="year">2026</span> Image-Compresses &amp; Converts · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a></div></footer>
+<script src="ads.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
