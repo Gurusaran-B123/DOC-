@@ -1,8 +1,8 @@
 /* ===== MONETAG SETTINGS: paste values from YOUR Monetag tags =====
    Each Monetag tag contains a script address (src) and a zone number. */
 const ADS = {
-  inPagePush: { src: '', zone: '' },   // loads once when the page opens
-  vignette:   { src: '', zone: '' },   // requested after every 3 converted images
+  inPagePush: { src: 'https://nap5k.com/tag.min.js', zone: '12560265' },   // loads once when the page opens
+  vignette:   { src: 'https://n6wxm.com/vignette.min.js', zone: '12560210' },   // requested after every 3 converted images
   every: 3
 };
 
