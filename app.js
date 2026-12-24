@@ -55,7 +55,9 @@ window.addEventListener('drop', e => e.preventDefault());
 async function convert(file) {
   const bmp = await createImageBitmap(file);
   const chosen = $('format').value;
-  const type = chosen !== 'same' ? chosen : (EXT[file.type] ? file.type : 'image/png');
+  const target = parseFloat($('target')?.value) * 1024 || 0;
+  let type = chosen !== 'same' ? chosen : (EXT[file.type] ? file.type : 'image/png');
+  if (target && type === 'image/png') type = 'image/jpeg';  // PNG has no quality setting
   const max = parseInt($('width')?.value, 10);
   const scale = max > 0 && max < bmp.width ? max / bmp.width : 1;
   const c = document.createElement('canvas');
@@ -74,9 +76,35 @@ async function convert(file) {
   }
   let blob = await new Promise(r => c.toBlob(r, type, $('quality').value / 100));
   if (!blob || blob.type !== type) throw new Error('This browser cannot create that format');
+  if (target) blob = await fitToSize(c, type, target);
   // never hand back a bigger file when only compressing
   if (type === file.type && scale === 1 && blob.size >= file.size) blob = file;
   return { blob, ext: EXT[type] };
+}
+
+// Find the best quality that fits; shrink the picture if quality alone is not enough
+async function fitToSize(source, type, target) {
+  let canvas = source;
+  const encode = q => new Promise(r => canvas.toBlob(r, type, q));
+  for (;;) {
+    let low = 0.3, high = 0.95, best = null;
+    for (let i = 0; i < 7; i++) {
+      const q = (low + high) / 2;
+      const b = await encode(q);
+      if (b.size <= target) { best = b; low = q; } else high = q;
+    }
+    if (!best) {
+      const b = await encode(0.3);
+      if (b.size <= target) best = b;
+    }
+    if (best) return best;
+    if (canvas.width <= 16 || canvas.height <= 16) throw new Error('Target size is too small');
+    const next = document.createElement('canvas');
+    next.width = Math.round(canvas.width * 0.85);
+    next.height = Math.round(canvas.height * 0.85);
+    next.getContext('2d').drawImage(canvas, 0, 0, next.width, next.height);
+    canvas = next;
+  }
 }
 
 function save(blob, name) {
