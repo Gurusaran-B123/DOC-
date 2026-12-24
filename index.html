@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Image Compressor – Reduce JPG, PNG, WebP Size Online</title>
-<meta name="description" content="Reduce JPG, PNG and WebP image size free online. Compress many images at once in your browser, with no uploads.">
+<title>Image Compressor – Compress Image to 50KB Online Free</title>
+<meta name="description" content="Free online photo compressor. Compress JPEG, PNG and WebP, reduce image size in KB, or compress an image to 50KB in your browser.">
 <link rel="canonical" href="https://YOURDOMAIN.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Free Image Compressor – Reduce JPG, PNG, WebP Size Online">
-<meta property="og:description" content="Reduce JPG, PNG and WebP image size free online. Compress many images at once in your browser, with no uploads.">
+<meta property="og:title" content="Image Compressor – Compress Image to 50KB Online Free">
+<meta property="og:description" content="Free online photo compressor. Compress JPEG, PNG and WebP, reduce image size in KB, or compress an image to 50KB in your browser.">
 <meta property="og:url" content="https://YOURDOMAIN.com/">
 <meta property="og:image" content="https://YOURDOMAIN.com/icon.png">
 <meta name="theme-color" content="#008b8b">
@@ -24,8 +24,9 @@
   <nav><a href="./" aria-current="page">Compressor</a><a href="converter.html">Converter</a><a href="contact.html">Contact</a></nav>
 </div></header>
 <main class="wrap">
-<h1>Image <em>Compressor</em></h1>
-<p class="lead">Make JPG, PNG and WebP files smaller. Free and private.</p>
+  <h1>Image <em>Compressor</em></h1>
+  <p class="lead">Photo compressor online free: compress JPEG, PNG and WebP and reduce image size in KB.</p>
+
   <section class="card">
     <label id="drop" for="file">
       <i class="bi bi-cloud-arrow-up" id="dropIcon"></i>
@@ -36,6 +37,7 @@
     <div class="options">
       <input type="hidden" id="format" value="same">
       <label><span>Quality (JPG/WebP): <b id="qv">75</b>%</span><input type="range" id="quality" min="10" max="100" value="75"></label>
+      <label>Target size (KB, output JPG or WebP)<input type="number" id="target" min="5" placeholder="Example: 50"></label>
       <label>Max width (px)<input type="number" id="width" min="1" placeholder="Original"></label>
       <label class="check"><input type="checkbox" id="pngSmall" checked> Smaller PNG (reduces colors)</label>
     </div>
@@ -46,7 +48,24 @@
     </div>
     <p id="status" role="status" aria-live="polite"></p>
     <ul id="list"></ul>
-  </section><section><h2>How to compress an image</h2><ol><li>Choose one or many images.</li><li>Set the quality.</li><li>Press Compress, then download.</li></ol></section><section><h2>Frequently asked questions</h2><details><summary>How can I make an image even smaller?</summary><p>Lower the quality or enter a smaller max width.</p></details><details><summary>Are my images uploaded?</summary><p>No. Everything runs inside your browser.</p></details></section>
+  </section>
+
+  <section>
+    <h2>How to reduce image size in KB</h2>
+    <ol>
+      <li>Choose one or many photos.</li>
+      <li>Type a target size such as 50, or leave it empty and set the quality.</li>
+      <li>Press Compress, then download.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    <details><summary>How do I compress an image to 50KB?</summary><p>Choose your image, type 50 in Target size and press Compress. The tool lowers quality, and if needed the width and height, until the file fits. PNG, GIF and BMP files are saved as JPG.</p></details>
+    <details><summary>Can I compress an image without losing quality?</summary><p>Not to any size you like. Compressing JPEG removes some detail. A quality of 80 to 90 usually looks almost the same, but a very small target such as 50KB can visibly soften a large photo.</p></details>
+    <details><summary>How do I compress a JPEG?</summary><p>Add your JPG file, choose a quality or target size and press Compress.</p></details>
+    <details><summary>Are my images uploaded?</summary><p>No. Everything runs inside your browser.</p></details>
+  </section>
 </main>
 <footer><div class="wrap">© <span id="year">2026</span> Image-Compresses &amp; Converts · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a></div></footer>
 <script src="ads.js"></script>
